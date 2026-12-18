@@ -109,13 +109,15 @@ Use [GitHub Issues](https://github.com/dispatchevolve/DispatchEvolve/issues) for
 
 ```bibtex
 @inproceedings{yuan2027dispatchevolve,
-  title = {{DispatchEvolve}: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints},
-  author = {Yuan, Zirui and Lyu, Tengfei and Wan, Kai and Liu, Xu and Sun, Zhui and Lu, Zihao and Ma, Li and Liu, Hao},
-  booktitle = {Proceedings of the 33rd {ACM SIGKDD} Conference on Knowledge Discovery and Data Mining V.1},
-  year = {2027},
+  title     = {{DispatchEvolve}: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints},
+  author    = {Yuan, Zirui and Lyu, Tengfei and Wan, Kai and Liu, Xu and Sun, Zhui and Lu, Zihao and Ma, Li and Liu, Hao},
+  booktitle = {Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1},
+  series    = {KDD '27},
+  year      = {2027},
   publisher = {Association for Computing Machinery},
-  note = {Accepted, Applied Data Science Track},
-  url = {https://dispatchevolve.github.io/}
+  address   = {New York, NY, USA},
+  location  = {San Jose, CA, USA},
+  doi       = {10.1145/3862868.3871475}
 }
 ```
 
