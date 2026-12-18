@@ -6,23 +6,23 @@
 
 Zirui Yuan<sup>1,*</sup> · Tengfei Lyu<sup>1,*</sup> · Kai Wan<sup>2</sup> · Xu Liu<sup>2</sup> · Zhui Sun<sup>2</sup> · Zihao Lu<sup>2</sup> · Li Ma<sup>2</sup> · Hao Liu<sup>1,†</sup>
 
-<sup>1</sup> HKUST(GZ) &nbsp; <sup>2</sup> Didichuxing Co. Ltd.
+<sup>1</sup> HKUST(GZ) &nbsp; <sup>2</sup> Didichuxing Co., Ltd.
 
-<em>KDD 2027 ADS submission · Evaluated in four production A/B tests</em>
+<em>Accepted at KDD 2027 · Applied Data Science Track</em>
 
-<sup>*</sup> Equal contribution; work done during internship at Didichuxing Co. Ltd. &nbsp; <sup>†</sup> Corresponding author
+<sup>*</sup> Equal contribution. Work done during internship at Didichuxing Co., Ltd. &nbsp; <sup>†</sup> Corresponding author
 
-[**Project page**](https://dispatchevolve.github.io/) · [**Offline results**](https://dispatchevolve.github.io/#results) · [**Production A/B tests**](https://dispatchevolve.github.io/#production)
+[**Project page**](https://dispatchevolve.github.io/) · [**Offline results**](https://dispatchevolve.github.io/#results) · [**Production A/B tests**](https://dispatchevolve.github.io/#production) · [**BibTeX**](#citation)
 
 </div>
 
-> **Code available:** the main workflow, offline local matching, synthetic examples and Critic training tools are in [the code directory](code/README.md). The paper and appendix are not yet public.
+[**Run the synthetic demo**](code/README.md#quick-start) · [**Experiment settings**](code/README.md#paper-experiment-settings) · [**Critic training**](code/docs/critic-training.md)
 
 ## Overview
 
 Industrial ride-hailing dispatch must balance completion, driver response, revenue, pickup time, and cancellations. Improving one metric in isolation can harm another; independently useful policy edits can also conflict when combined.
 
-**DispatchEvolve connects scenario-specific policy search with whole-engine validation.** It discovers opportunities from decision traces, evolves the relevant policies under local guardrails, and integrates compatible edits using a cross-round Pareto archive. A historical A/B-trained assessment ranks feasible archived engines for the next online test; it does not replace replay validation.
+**DispatchEvolve connects scenario-specific policy search with whole-engine validation.** It discovers opportunities from decision traces, evolves the relevant policies under local guardrails, and integrates compatible edits using a cross-round Pareto archive. A model trained on historical A/B tests compares feasible engines in pairs. Pairwise wins determine the ranking for the next search round or online test, with hypervolume contribution and engine ID breaking ties.
 
 ![DispatchEvolve framework: trace-grounded local policy evolution and Pareto-guided global engine integration](assets/method-overview.png)
 
@@ -45,14 +45,16 @@ All changes below are relative to each city's incumbent production engine. Offli
 | Evaluation | Finding |
 | --- | --- |
 | Held-out replay · Cities A–D | All six objectives improve in **4/4 cities**, the only evaluated method to do so |
-| Macro-average feasible average improvement (FAI) | **0.350%**, versus **0.088%** for OpenEvolve, the strongest baseline by macro FAI |
-| Evaluation efficiency | All six objectives improve on average after **15 engine evaluations**; the strongest baseline improves five after 30 |
+| Four-city mean feasible average improvement (FAI) | **0.350%**, versus **0.088%** for OpenEvolve, the strongest baseline by macro FAI |
+| Evaluation efficiency | Across four cities, the average number of improved objectives reaches **6 of 6 after 15 equivalent engine evaluations**. The strongest baseline reaches 5 after 30. |
 | Online completion rate | Up to **+1.07%** (City E, nominally significant) |
 | Online GMV | Up to **+1.32%** (City A, nominally significant) |
 | Online driver cancellations after acceptance | Up to **−3.09%** (City A, nominally significant) |
 | Online limitation | City A has a nominally significant **+0.82% ETA regression** |
 
 **Coverage:** 7 findings above; 4 offline cities, 6 objectives, and 6 comparison baselines; 4 online tests in Cities A, B, E, and F. Estimated CR and GMV changes are positive in all 4 online tests, but not all are statistically significant. Offline feasibility does not guarantee online non-regression.
+
+[Evaluation efficiency](https://dispatchevolve.github.io/#efficiency) is measured during search. For each city, we track the largest number of objectives improved so far by a single engine that meets the broadcast-rate constraint, then average across cities. Replaying the full evolution set counts as one evaluation. A local replay counts in proportion to the fraction of the set it covers.
 
 ### Held-out offline performance
 
@@ -71,16 +73,13 @@ CR: completion rate · AR: answer ratio · GMV: gross merchandise value · ETA: 
 
 See the [full offline comparison](https://dispatchevolve.github.io/#results) and [online estimates with p-values](https://dispatchevolve.github.io/#production).
 
-## Paper & appendix reading guide
+## Guide to the accepted paper
 
-The paper and appendix are not publicly available at this time. The following guide describes the manuscript structure for a future release:
-
-- **How does the loop work?** Section 3 and Appendix A: two-stage method, notation, and end-to-end algorithm.
-- **Why local search followed by global integration?** Appendix B: design rationale and the roles of guardrails and the archive.
-- **What does the theory establish?** Appendix C: finite-budget reachability, assumptions, and scope.
-- **How is it evaluated?** Section 4 and Appendix D: baselines, evaluation efficiency, ablations, and detailed results.
-- **What does deployment cost?** Appendix D: deployment cost, serving overhead, and online-uplift assessment.
-- **What does an agent see?** Appendix D: policy-trace case study and abstracted prompt templates.
+- **Algorithm and notation.** Section 3 describes both stages. Appendix A gives the notation and pseudocode.
+- **Search under a fixed budget.** Section 3.3 gives a lower bound on success probability under two conditional probability assumptions. Section 4.2 and Figure 3 report replay efficiency.
+- **Preference learning.** Section 3.4 explains the opportunity critic and pairwise engine ranking. Appendix B.3 gives the training objective.
+- **Offline and online results.** Sections 4.1–4.4 cover the offline comparisons, ablations and analysis. Section 4.5 reports model sensitivity and deployment cost. Section 4.6 reports production A/B tests.
+- **Implementation details.** Appendix B.1 traces a policy edit, B.2 describes the baselines, and B.4 gives prompt templates and design choices.
 
 ## Code and availability
 
@@ -102,20 +101,20 @@ configuration and training instructions.
 
 - **Code license:** [Apache-2.0](code/LICENSE), with [third-party notices](code/THIRD_PARTY_NOTICES.md).
 - **Project materials:** framework illustration and experimental summaries remain available on the [project page](https://dispatchevolve.github.io/).
-- **Paper and appendix:** not yet public.
+- **Paper:** accepted at KDD 2027. The full text and appendix are not yet public.
 
 Use [GitHub Issues](https://github.com/dispatchevolve/DispatchEvolve/issues) for public questions.
 
 ## Citation
 
-Use the following citation for the current manuscript; publication metadata will be updated when available.
-
 ```bibtex
-@misc{yuan2026dispatchevolve,
+@inproceedings{yuan2027dispatchevolve,
   title = {{DispatchEvolve}: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints},
   author = {Yuan, Zirui and Lyu, Tengfei and Wan, Kai and Liu, Xu and Sun, Zhui and Lu, Zihao and Ma, Li and Liu, Hao},
-  year = {2026},
-  note = {Manuscript prepared for KDD 2027 ADS submission},
+  booktitle = {Proceedings of the 33rd {ACM SIGKDD} Conference on Knowledge Discovery and Data Mining V.1},
+  year = {2027},
+  publisher = {Association for Computing Machinery},
+  note = {Accepted, Applied Data Science Track},
   url = {https://dispatchevolve.github.io/}
 }
 ```
